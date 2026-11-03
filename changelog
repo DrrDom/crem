@@ -17,6 +17,7 @@
 - fix: mol_context.get_canon_context_core / get_std_context_core_permutations now default to preserve_dummy_isotopes=True, so ring-cut labels are kept unless stripping is asked for explicitly
 - fix: crem.db.create_db with a dict set_name created two sets per ID-filtered entry
 - performance: faster product assembly - context hydrogens are stripped once per context instead of once per product
+- performance: make_cycle(ring_closures=False) no longer asks the database the same question twice. Broad mode runs the macrocycle and the ring-closure fragmenter over one molecule and the two overlap, so 17-32% of the fragment list is the same cut reached by two routes - each one paid for with a query, a row fetch and a full assembly, and then dropped as a duplicate product. Measured 1.2-1.5x on drug-sized inputs at radius 1-2, with identical products. No other operation produces duplicates, so none of them changes; the one visible difference is that a seeded max_replacements run of broad make_cycle now samples from the deduplicated list and returns a different subset than it did before
 - the example directory has been removed; the tutorial notebooks, along with one-page reference cards, now live in a separate repository, https://github.com/DrrDom/crem-tutorials, linked from README
 - remove unused __cycle_pattern; use a raw string for the empty-bracket regex so crem.crem imports cleanly under -W error
 

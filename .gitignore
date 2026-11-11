@@ -12,3 +12,34 @@ crem/_version.py
 
 # MkDocs build output
 /site/
+
+# ---- local working files, not part of the package ----
+
+# SQLite databases and their sidecars are always build artefacts here
+*.db
+*.db-shm
+*.db-wal
+*.zst
+
+# Generated structures, tables and archives at the repo root.
+# Anchored with a leading slash: tests/data/*.smi is tracked.
+/*.smi
+/*.tsv
+/*.csv
+/*.gz
+/*.tgz
+/*.zip
+/*.txt
+!/LICENSE.txt
+
+# Notes kept beside the source, written in an office suite
+/*.odt
+/*.docx
+/*.pdf
+
+# Scratch directories from past experiments
+/_old_scripts/
+/ocrem/
+/missing_ring_seeds/
+/radius0_exploration/
+/spiro_make_cycle/

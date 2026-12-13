@@ -34,11 +34,12 @@ kept.
 
 ## Design constraint
 
-The filter is a **sound rejecter**: it discards only structures whose
-non-embeddability is established, and accepts anything uncertain. Distance-geometry
-embedding is incomplete — a failure to embed is not proof of impossibility — so
-every threshold sits a deliberate margin inside the empirically measured
-boundary, and any internal error in the analysis falls through to acceptance.
+The filter is designed as a **sound rejecter**: it should discard only structures
+whose non-embeddability is established, and accept anything uncertain.
+Distance-geometry embedding is incomplete — a failure to embed is not proof of
+impossibility — so every threshold sits a deliberate margin inside the
+empirically measured boundary, and any internal error in the analysis falls
+through to acceptance.
 
 ## Rule 1 — rigid-arc bands
 
@@ -89,5 +90,8 @@ closures and reduces the fraction of surviving closures with no valid 3D
 structure from 28.8 % to 12.0 %; the residual lies almost entirely in the
 cyclophane-like grey zone where the conformational assay itself is unreliable.
 Of 1 200 randomly sampled rejected products none was a realistic structure, and
-no product independently verified as realisable was discarded. The check costs
-0.2–0.3 ms per ring-forming product and nothing for other transformations.
+no product independently verified as realisable **by that assay** was discarded.
+That qualifier matters: the assay shares the blind spot described above, so it
+cannot vouch for the ring-8 *meta* class, which it also judges unrealisable. The
+check costs 0.2–0.3 ms per ring-forming product and nothing for other
+transformations.

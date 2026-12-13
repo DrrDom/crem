@@ -107,6 +107,10 @@ Products whose new ring cannot exist in 3D — a six-membered ring bridging the
 biaryl — are discarded automatically. Set `discard_ring_geometry=False` to keep
 them; see [Ring geometry filter](ring-geometry.md).
 
+The bands carry one known false negative at the upper *meta* edge, which also
+removes real strained cyclophanes of ring 8. Work on such systems should run with
+the filter off.
+
 ## Parallel use
 
 For `multiprocessing`, use the list-returning wrapper `make_cycle2` — see
